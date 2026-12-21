@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: batch-job-task
+  datasource:
+    # In-memory H2: every run starts clean. Swap for PostgreSQL later.
+    url: jdbc:h2:mem:batchdb
+  batch:
+    jdbc:
+      initialize-schema: always
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2
+        temperature: 0.0
+
+app:
+  # ollama = classify with the local LLM, keyword = simple rules (no Ollama needed)
+  classifier: ollama
+  input: classpath:data/tickets.csv
+  chunk-size: 5
