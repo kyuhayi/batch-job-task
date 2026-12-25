@@ -4,6 +4,12 @@ spring:
   datasource:
     # In-memory H2: every run starts clean. Swap for PostgreSQL later.
     url: jdbc:h2:mem:batchdb
+    username: sa
+  sql:
+    init:
+      # Run schema.sql for any database, not only in-memory ones
+      # (the GitHub Actions run uses a file-based H2 so the result can be downloaded).
+      mode: always
   batch:
     jdbc:
       initialize-schema: always

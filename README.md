@@ -94,6 +94,15 @@ ollama serve            # 이미 앱으로 떠 있으면 생략
 
 테스트는 규칙 기반 분류기로 잡 전체를 돌리고, 8건이 모두 저장됐는지와 몇 건의 분류 결과를 확인해요. Ollama 없이도 통과해요.
 
+### 4. GitHub Actions에서 돌리기
+
+`.github/workflows/run-batch.yml`은 손으로 시작하는 워크플로예요. 러너에 Ollama 컨테이너를 띄우고 모델을 받은 뒤, 배치를 한 번 돌리고 끝나요.
+
+- **시작:** Actions 탭 > Run ticket batch > Run workflow. 모델 이름을 바꿔서 돌릴 수 있어요(기본값 `llama3.2`).
+- **CLI로 시작:** `gh workflow run run-batch.yml -f model=llama3.2`
+- **결과:** 실행 화면의 요약에 분류 결과 표가 나오고, `ticket-batch-result` 아티팩트에 H2 DB 파일, `ticket_result.csv`, 실행 로그가 들어 있어요.
+- 배치가 실패하면(잡 상태 FAILED) 프로세스가 0이 아닌 코드로 끝나서 워크플로도 실패로 표시돼요.
+
 ## 설정
 
 `src/main/resources/application.yml`
